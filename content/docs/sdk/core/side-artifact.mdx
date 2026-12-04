@@ -16,8 +16,8 @@ orchestrator):
 
 - **`working_dir`** — a per-task, per-invocation folder under its target's
   working directory where inputs are materialized and outputs are written. It
-  has the form `<working_directory>/<task id>/<execution id>`, so reruns do not
-  overwrite prior side products.
+  has the form `<working_directory>/.horus_tasks/<task id>/<execution id>`, so
+  reruns do not overwrite prior side products.
 - **`side_artifacts_dir`** — the `side-artifacts` subdirectory of `working_dir`,
   created automatically by the executor before every run.
 
