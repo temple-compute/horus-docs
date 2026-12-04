@@ -1,9 +1,9 @@
-// Docs version of this branch: 'latest' on main, 'vX.Y' on a version branch.
-// Set by scripts/cut-version.ts; see DEPLOYMENT.md.
+// Docs version of this branch: 'latest' on main, 'vX.Y' on the old version branches.
 export const version: string = 'latest';
 
-// Cut versions, newest first. scripts/cut-version.ts edits this list on main.
-export const versions: string[] = ['v0.12'];
+// Empty: the docs show the latest release only, so latest has no version menu.
+// Old versioned sites read it from /api/versions; see DEPLOYMENT.md.
+export const versions: string[] = [];
 
 export const isLatest = version === 'latest';
 export const latestUrl = 'https://docs.templecompute.com';

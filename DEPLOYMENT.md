@@ -89,71 +89,23 @@ DNS cutover above is a deliberate step rather than a silent one. Delete it once 
 
 ## Versions
 
-The docs track `horus-runtime` minor releases. Each one gets a frozen branch and its own worker:
+The docs show the latest `horus-runtime` release only. The runtime uses calendar versions
+(`vYYYY.M.D`, then `vYYYY.M.D.1`, `.2` for more releases the same day), and the docs are not cut
+per release: `main` is the docs.
+
+Older versioned sites are left running as they were. Nothing rebuilds them:
 
 | Branch | Worker | Host |
 |--------|--------|------|
-| `main` (latest) | `horus-docs` | `docs.templecompute.com` |
 | `v0.12` | `horus-docs-v0-12` | `v0-12.docs.templecompute.com` |
 
-- `lib/versions.ts` holds `version` (`'latest'` on `main`, `'v0.12'` on its branch) and the list
-  of cut versions. The version menu, the old-version banner and `noindex` all read from it.
-- Old versions fetch the list from latest (`/api/versions`), so their menu reflects versions cut or
-  retired after them. The built-in list is the fallback.
-- Menu and banner links go through `/api/goto` on the target version, which opens the same page
-  there, or its home page if that version does not have it.
-- Old versions set `noindex`. Every page's canonical URL points at `docs.templecompute.com`
-  (`metadataBase`), so only latest is indexed.
-- Hosts are one level under `docs.templecompute.com`. Universal SSL does not cover that depth,
-  but a Workers custom domain issues its own certificate for the exact hostname, so no Advanced
-  Certificate Manager is needed.
-- Deploys stay on Workers Builds. Each version worker is connected to this repo with its branch
-  as the production branch. Versions are not rebuilt when `main` changes, so a dependency upgrade
-  on `main` cannot break them.
-- On a version branch `wrangler.jsonc` uses the version worker name for both `name` and the
-  `WORKER_SELF_REFERENCE` service (they must match, see Troubleshooting).
-- Keep the current version and the two before it live.
+- `versions` in `lib/versions.ts` stays empty on `main`, so latest shows no version menu.
+- The old sites still call latest: their menu reads `/api/versions` (empty, so it lists Latest and
+  their own version), and their banner and menu links go through `/api/goto`. Keep both routes.
+- They set `noindex`, and their canonical URLs point at `docs.templecompute.com`.
 
-### Cut a version
-
-Workers Builds has no branch include/exclude filter, only a **Builds for non-production
-branches** checkbox. With it on, `horus-docs` also builds each push to a version branch. That
-build fails on the worker name and promotes nothing, so it can be ignored.
-
-At each `horus-runtime` minor release, from a clean `main` that matches `origin/main`:
-
-```bash
-bun scripts/cut-version.ts 0.12
-git push origin v0.12
-```
-
-The script commits `v0.12` to the list on `main`, then creates branch `v0.12` with `version` set
-and the worker renamed to `horus-docs-v0-12`. All checks run before it writes anything, and it
-does not push.
-
-In the Cloudflare dashboard:
-
-1. Workers & Pages → **Create** → **Import a repository** → this repo. Worker name
-   `horus-docs-v0-12`, build command `bun run build`, deploy command `npx wrangler deploy`.
-   Import has no branch field, so the first build runs from `main` and fails on the worker name.
-2. `horus-docs-v0-12` → **Settings → Build → Branch control**: set the production branch to
-   `v0.12` and turn off non-production branch builds. Then push a commit to `v0.12` (or retry the
-   build from the dashboard) to deploy it.
-3. `horus-docs-v0-12` → **Settings → Domains & Routes → Add → Custom domain** →
-   `v0-12.docs.templecompute.com`.
-
-Once the version is live, `git push origin main` to add it to the menu.
-
-### Retire a version
-
-```bash
-bun scripts/cut-version.ts --retire 0.10
-git push origin main
-```
-
-Then delete the `horus-docs-v0-10` worker with its custom domain, and the domain's certificate
-under **SSL/TLS → Edge Certificates** (deleting the domain does not remove it). Keep the `v0.10`
-branch.
+To retire one, delete its worker with its custom domain, and the domain's certificate under
+**SSL/TLS → Edge Certificates** (deleting the domain does not remove it). Keep its branch.
 
 ## What the config files do
 
