@@ -23,6 +23,10 @@ display name and description, and a **kind**. Then either **Upload a file** or
 **Write it here** to set its content. Connect the node to the input port of
 every task that should read it.
 
+An uploaded file is bound to the artifact's declared path and name, whatever its
+content or original name, so a script that accepts several formats should tell
+them apart by content, not by file name or extension.
+
 An input can also have its own editor, such as a form or a picker, written as an
 HTML page that ships with the workflow. See
 [Custom input views](/temple-compute-os/custom-input-views).
