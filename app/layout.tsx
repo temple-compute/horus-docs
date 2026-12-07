@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Horus & Temple Compute Docs',
     description: 'Documentation for Horus and Temple Compute OS',
-    images: '/img/horus.png',
+    images: '/og.png',
   },
   robots: isLatest ? undefined : { index: false },
 };
