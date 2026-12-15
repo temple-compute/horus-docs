@@ -307,6 +307,19 @@ lease manager calls the evacuator's `recover(task, output)`. Override it in a
 
 The `terraform` target from horus-terraform implements these hooks.
 
+## Batching a map
+
+Before a [map](/guides/fan-out-fan-in) builds its clones, it calls
+`fan_out(count, limit)` on its target: `count` clones, at most `limit` running
+at once (`0` for no limit). The default returns `False`, and the map dispatches
+its clones itself under `max_concurrency`.
+
+A target that returns `True` takes the batch: the map hands every clone over
+at once, and the target enforces `limit` itself. The Slurm target does this to
+submit the clones as one job array. State set in `fan_out` is shared by the
+clones, which are shallow copies made after the call. A map fed by a stream
+(`chain`) never calls it.
+
 ## Built-in Target
 
 - `LocalTarget`: runs commands in the current machine

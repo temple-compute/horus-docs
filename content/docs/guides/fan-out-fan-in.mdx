@@ -472,6 +472,35 @@ bound the total.
 Every clone runs on its own copy of the map's target, which is what lets them
 run at the same time on a single declared target.
 
+### On a Slurm cluster
+
+A map on a `slurm` target submits every item at once as one job array, and
+`max_concurrency` becomes the array's throttle. 145 shards with
+`max_concurrency: 4` are one `sbatch --array=0-144%4`:
+
+```yaml
+- id: dock
+  kind: horus_map
+  over: { input_id: shards, as: shard }
+  max_concurrency: 4
+  retry: { max: 2 }
+  target:
+    kind: slurm
+    partition: cpu
+    cpus_per_task: 8
+    time_limit: "04:00:00"
+```
+
+- `time_limit` applies to each element, not to the whole map. An element that
+  hits it fails on its own, and the others keep running.
+- Each element has its own state, logs and exit code, under its job id
+  (`12345_7`). A `retry`, or a re-run of the failed items, submits only those
+  items as a new array.
+- The map completes once every element has ended.
+- `job_array: false` on the target submits one job per item instead. A
+  [shared](/guides/shared-targets) Slurm target runs its tasks as steps of one
+  allocation and never uses arrays.
+
 ### Where clones run
 
 Every clone of a map runs on the map's target. On a machine of known size (a
