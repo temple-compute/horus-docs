@@ -151,6 +151,26 @@ enumerate itself:
   parent document (`batches.items/00.json`, `batches.items/01.json`, ...), so
   a long list does not bury the declared artifacts sharing that directory.
 
+  To hand scalar elements over as plain values, set `items_as: value` on the
+  JSON input. A string element then becomes a string artifact in a plain-text
+  `<slot>.txt`, a number a number artifact and a boolean a boolean artifact;
+  objects, arrays and null stay JSON. The body gets the element itself:
+  `$<as>` renders the value and `${<as>.path}` holds it unquoted, so a list of
+  names reaches a command as `benzene`, not `"benzene"`.
+
+  ```yaml
+  over: { input_id: ligands, as: ligand }
+  inputs:
+    - { kind: json, id: ligands, path: "./horus-out/ligands.json", items_as: value }
+  runtime:
+    kind: command
+    command: 'dock --ligand "$ligand" --out $poses/pose.pdb'
+  ```
+
+  Quote the placeholder (`"$ligand"`) so an element with spaces, or an empty
+  string, stays one argument. Without `items_as`, every element is a JSON
+  artifact and a string arrives JSON-quoted.
+
 Custom artifact kinds can join this list; see
 [Iterating a custom artifact kind](#iterating-a-custom-artifact-kind) below.
 
