@@ -28,6 +28,13 @@ Or with [uv](https://docs.astral.sh/uv/):
 uv pip install horus-runtime
 ```
 
+To run recipes that use Docker, Singularity, Slurm, conda or uv environments,
+install every plugin too:
+
+```bash
+pip install 'horus-runtime[all]'
+```
+
 It is a good idea to install into a virtual environment so Horus and its
 dependencies stay separate from the rest of your system:
 
