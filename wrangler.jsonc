@@ -7,6 +7,8 @@
 		"nodejs_compat",
 		"global_fetch_strictly_public"
 	],
+	// next-themes inlines a function's source in the page; the default adds __name() calls the browser lacks
+	"keep_names": false,
 	"assets": {
 		"directory": ".open-next/assets",
 		"binding": "ASSETS"
