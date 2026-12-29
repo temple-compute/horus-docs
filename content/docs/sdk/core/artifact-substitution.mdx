@@ -166,6 +166,14 @@ Booleans render lowercased (`true` / `false`) to match the on-disk JSON, so
 A boolean with an [`on` / `off` mapping](/sdk/core/artifact#mapping-the-states-to-other-values)
 renders its mapped value instead: `--device $device` becomes `--device gpu`.
 
+A value that renders empty becomes no argument at all, not an empty `''`. That
+makes an optional flag: with `on: {value: --fast}` and `off: {value: ""}`,
+`python run.py $fast -v` renders `python run.py --fast -v` when on and
+`python run.py -v` when off.
+
+A value input fed by another task's output renders what that task wrote to the
+file, not the input's default.
+
 A `ChoiceArtifact` renders the picked option's value, not its label: with
 options `cpu` / `gpu` (labels `CPU` / `GPU`), `--device $device` renders
 `--device gpu`.
@@ -189,7 +197,8 @@ value artifacts — the dotted form forwards straight to the artifact, so
 `horus_builtin.runtime.substitution.bindings(template, task)` returns what
 `substitute` renders for each `$id` / `${id}` placeholder of a template, before
 quoting: `{"path": str}` for an artifact's path on the task's target, or
-`{"value": str}` for a value artifact (`{"value": list[str]}` for a list).
+`{"value": str}` for a value artifact (`{"value": list[str]}` for a list, and
+`{"value": []}` for a value that renders empty).
 `${task.*}`, `${id.attr}` and unknown names are left out. Quoting each value
 (list items one by one, joined by spaces) and filling it in gives
 `substitute(template, task, quote=True)`, so a target can render a task's

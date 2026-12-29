@@ -1,8 +1,9 @@
 ---
 title: Context
+description: "HorusContext in the Horus Python API: boot and shut down the runtime, load plugins, reach the event bus and use the context inside your tasks."
 ---
 
-`HorusContext` is the global runtime context for the Horus Runtime SDK. It is responsible for initializing the runtime environment, loading plugins, and exposing shared runtime state, including the [Event Bus](/sdk/event_system), to all other components.
+`HorusContext` is the global runtime context for the [Horus Runtime SDK](/sdk/overview). It is responsible for initializing the runtime environment, loading plugins, and exposing shared runtime state, including the [Event Bus](/sdk/event_system), to all other components.
 
 The context is stored in a `ContextVar` and can be accessed from anywhere in the current execution flow, including task implementations.
 

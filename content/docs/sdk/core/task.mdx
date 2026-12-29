@@ -103,8 +103,12 @@ When a task begins, Horus creates a fresh target-side working directory for
 that invocation:
 
 ```text
-<target working_directory>/<task id>/<execution id>
+<target working_directory>/.horus_tasks/<task id>/<execution id>
 ```
+
+The `.horus_tasks` folder keeps working directories apart from declared
+outputs, so an output named after a task id (for example a task `items` with a
+folder output `items/`) holds only what the task writes into it.
 
 `execution id` is an opaque unique identifier. Re-running a task therefore
 never reuses the prior job's current directory, preventing relative outputs,

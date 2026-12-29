@@ -255,7 +255,7 @@ and `--yes` to skip the question.
   made of letters, digits and `._,:=+@/-`.
 - Scripts and constant files that the workflow ships are placed at the root of
   the run folder, flat, and are read-only. The task runs in
-  `<run>/<task>/<execution id>`.
+  `<run>/.horus_tasks/<task>/<execution id>`.
 - Write outputs to `${out}`. Paths relative to the working directory are not
   collected.
 - A script that finds its neighbours through its own path
