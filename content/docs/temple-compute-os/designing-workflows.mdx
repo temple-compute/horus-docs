@@ -44,20 +44,22 @@ From left to right:
   canceled, partial).
 - **Run #N** with its status (design mode only): open the latest run.
 - **Run**: start a run from the task that reaches the most of the workflow. If
-  no single task reaches every block, it asks which task to start from. In run
-  view the button reads **Re-run**.
+  no single task reaches every block, it asks which task to start from. The
+  arrow next to it has **Run with inputs**, to fill in the inputs for this run,
+  and **Run from task**, to pick the task to start from. In run view the button
+  reads **Re-run**.
 - **Token balance**: tokens your organization has left this month, shared by
   compute and AI chat. Hover it for the breakdown.
 - **Add to project** (folder icon, design mode only): pin this version to a
   project. See [Projects and campaigns](/temple-compute-os/projects-and-campaigns).
 - **Artifacts panel**, **Tasks panel** (every task as a table you can search,
-  sort and edit in batches), **Blocks panel** (design mode only) and **AI
-  chat**: toggle side panels.
-- **More** (`…`): the **YAML editor**, run options (**Run from task**, **Force
-  re-run all tasks**, **Max parallel tasks**, **Stop the run when a task
-  fails**, and **Debug logging** when you have permission), **Publish to
-  Library**, **Export workflow (.zip)** with its input files, **Reset
-  workflow**, and **Delete workflow**.
+  sort and edit in batches), **Blocks panel** (design mode only), **Errors
+  panel** (run view only) and **chat**: toggle side panels.
+- **More** (`…`): saved panel layouts under **Views**, the **YAML editor**, run
+  options (**Force re-run all tasks**, **Max parallel tasks**, **Stop the run
+  when a task fails**, **Debug logging** when you have permission, and **Failed
+  run emails**), **Publish to Library**, **Export workflow (.zip)** with its
+  input files, **Reset workflow**, and **Delete workflow**.
 
 On a narrow screen the panel toggles move into the **More** menu.
 
@@ -86,8 +88,8 @@ The buttons after the second divider change only the view, so they also work on 
 - **Hover fade**: when you hover a block, fade everything not connected to it.
   Hold `Ctrl` or `⌘` to preview this without turning it on.
 - **Auto layout**: arrange the blocks automatically.
-- **Follow run**: keep the running tasks in view while a run is in progress.
-  Move the canvas to pause it.
+- **Run timeline** (run view only): open a timeline of the run's tasks under
+  the canvas. Drag the playhead, or press play, to replay the run on the canvas.
 
 In design mode, **Group identical targets** lets tasks with identical cloud
 targets that run one after another share one machine.
@@ -125,9 +127,10 @@ There are three ways to add something to the canvas:
 ## Editing a task
 
 Each task is a card on the canvas. Its name and kind are at the top, its input
-ports on the left and its output ports on the right. The card lists its
-**Runtime**, **Executor** and **Target**, and its footer shows its
-**Resources** and **Secrets**; click one to edit that part directly.
+ports on the left and its output ports on the right. Below them, the card shows
+its **Runtime**, **Executor** and **Target**, and the **Resources** and
+**Secrets** you set; click one to edit that part directly. Zoom in to read
+every part of a card.
 
 A toolbar floats above each card:
 
@@ -147,9 +150,9 @@ left, and **Save** at any point.
 
 ![The task editor](/img/ui/edit-task.webp)
 
-1. **Task kind**: the block type (a plain Horus task, a branch router, a loop
-   controller, a map, a subworkflow, or any kind a plugin adds), plus a name,
-   a description and retries.
+1. **Task kind**: the block type (a plain Horus task, a loop controller,
+   a map, a subworkflow, or any kind a plugin adds), plus a name, a description
+   and retries.
 2. **What**: the runtime (for example a shell command or a Python function),
    its contents, and the task's inputs and outputs.
 3. **How**: the executor that runs it.
@@ -194,9 +197,9 @@ permission to edit YAML.
 
 ## Building with AI
 
-![The AI chat panel](/img/ui/chat-panel.webp)
+![The chat panel](/img/ui/chat-panel.webp)
 
-The **AI chat** panel lets you describe a change in plain language ("Add a task
+The **Chat** panel lets you describe a change in plain language ("Add a task
 that runs a shell command", "Connect my tasks so they run in order") or ask
 about a result ("Why did the last run fail?"). Changes the assistant proposes,
 such as editing the draft or starting a run, are shown as cards you approve or
@@ -206,6 +209,8 @@ the panel header.
 
 ## Side panels
 
-The artifacts panel, the AI chat and the YAML editor open as panels to the
-right of the canvas. Drag the handle between a panel and the canvas to resize
-it, and click **×** (or press `Esc` in the artifacts panel) to close it.
+The artifacts panel, the chat, the YAML editor and file previews open as tabs
+next to the canvas. Drag a tab to move it, drag the line between two panels to
+resize them, and click **×** on a tab to close it. The expand icon makes a panel
+fill the page. To keep a layout, choose **Save view…** under **Views** in the
+**More** (`…`) menu.

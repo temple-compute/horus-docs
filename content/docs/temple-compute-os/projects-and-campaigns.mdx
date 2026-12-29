@@ -24,8 +24,7 @@ Open **Projects** in the sidebar and click **New project**. Give it a name.
 A project belongs to the organization that is active in the sidebar switcher,
 and everyone in that organization can see it. The projects list shows only the
 active organization's projects, with how many workflows, campaigns and runs each
-one has. The figures above it count pinned workflows, campaigns, active
-campaigns and runs. Use **Search projects** to filter by name.
+one has. Use **Search projects** to filter by name.
 
 ![The projects list](/img/ui/projects-list.webp)
 
@@ -59,20 +58,19 @@ version.
 
 A project page shows:
 
-- **Pinned workflows**, **Campaigns** (and how many are active), **Runs
-  launched** (and how many are in flight) and **Campaign cost** at the top.
-- **Pinned workflows**: each frozen version, with its label, task count,
-  campaign count and the date it was pinned. Each row has:
-  - **Open design**: open the source workflow's draft on the canvas.
-  - **Launch campaign**: start a new campaign from this version.
-  - The bin icon: remove the version from the project.
+- A tree on the left with your projects, their pinned workflows and their
+  campaigns.
+- **Pinned workflows**: each frozen version, with its label and task count.
+  Each row has **Launch campaign**, to start a new campaign from this version,
+  and a **…** menu with **Open design**, to open the source workflow's draft on
+  the canvas, and **Remove**, to take the version off the project.
 - **Campaigns**: every campaign in the project, with its state, how many runs it
   has launched, a tally of run statuses, and a flag when something needs
   attention.
 
 **Browse artifacts** opens the [Artifacts page](/temple-compute-os/artifacts#the-artifacts-page)
-filtered to this project. **Delete project** permanently deletes the project,
-its pinned workflows and all its campaigns.
+filtered to this project. **Delete project**, in the **…** menu, moves the
+project to the **Trash**.
 
 ## Launching a campaign
 
@@ -100,9 +98,10 @@ Click **Launch campaign** on a pinned workflow.
 ![A campaign in progress](/img/ui/campaign-detail.webp)
 
 The campaign page shows how many runs **Succeeded**, **Failed** and are **In
-flight**, what the campaign cost, and lists every run with its start time, duration and status. Runs do
-not all start at once: more start as slots free up. The page refreshes on its
-own.
+flight**, what the campaign cost, and lists every run with its status, start
+time and duration. Runs do not all start at once: more start as slots free up.
+The page refreshes on its own. **Results** compares the runs in one table, which
+**Export CSV** saves, and **Export report** makes a report of the campaign.
 
 Click a run to open it on the canvas, in the same run view as a workflow run,
 with its logs, resource usage and artifacts. See [Runs](/temple-compute-os/runs).

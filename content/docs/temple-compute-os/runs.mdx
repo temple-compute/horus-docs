@@ -16,7 +16,8 @@ above the card). Before you click, hovering the button highlights every task the
 run will include: the task you picked, the tasks upstream of it that it depends
 on, and the tasks downstream that consume its outputs. This is the same rule as
 `horus run --trigger` (see [Running workflows](/guides/running-workflows)).
-You can also click **Run** in the header (**Re-run** on a past run).
+You can also click **Run** in the header (**Re-run** on a past run). The arrow
+next to it has **Run with inputs** and **Run from task**.
 
 The app checks the workflow, creates the run and switches the canvas to it.
 
@@ -47,7 +48,8 @@ the run.
 
 Each task card shows:
 
-- A **footer** with the task's status, how long it took, and its resources.
+- The task's status under its name, and its runtime, executor, target and
+  resources.
 - A small **tray** next to the card with the files the task produced as a side
   effect, such as its log and its resource trace. Click one to preview it.
 
@@ -78,6 +80,10 @@ section for the run:
   See below.
 - **Run logs**: the run's log.
 - **Run lineage**, **Share results** and **Delete run**.
+- **Export with run #N outputs (.zip)** and **Export run #N report (.pdf)**.
+
+To see when each task ran, click **Run timeline** in the canvas toolbar. Drag the
+playhead, or press play, to replay the run on the canvas.
 
 ## Switching between runs
 
